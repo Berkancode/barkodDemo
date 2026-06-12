@@ -1,56 +1,100 @@
-# Welcome to your Expo app 👋
+# 📦 Barkodlu Stok Takip Uygulaması (Mobile Barcode Inventory Manager)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Bu uygulama; depo, market veya kişisel envanter yönetimini kolaylaştırmak amacıyla geliştirilmiş, çevrimdışı (offline) çalışabilen, modern tasarımlı mobil stok takip uygulamasıdır. Kullanıcıların cihaz kamerasıyla ürün barkodlarını tarayarak hızlıca stok girişi yapmalarını, fiyat takibi (₺) yapmalarını, konum/depo belirtmelerini ve tek tuşla hızlı satış (stok düşürme) yapmalarını sağlar.
 
-## Get started
+---
 
-1. Install dependencies
+## ✨ Özellikler
 
-   ```bash
-   npm install
-   ```
+- **📷 Canlı Barkod Tarama**: `expo-camera` kullanarak çoğu ticari barkod formatını (EAN-13, EAN-8, UPC, Code-128, QR vb.) cihaz kamerasıyla anında okur.
+- **💾 Yerel Çevrimdışı SQLite Veritabanı**: Verilerinizi internet bağlantısı gerekmeden cihazda güvenle saklar (`expo-sqlite` asenkron API'si).
+- **🛒 Tek Tuşla Hızlı Satış**: Tarama esnasında veya ürün listesinde tek tıkla ürünün stok adedini 1 adet düşürebilme.
+- **✏️ Envanter Güncelleme & Düzenleme**: Ürün adı, geliş fiyatı (₺), güncel stok miktarı ve depo konumu bilgilerini istediğiniz zaman düzenleyebilme.
+- **🔍 Arama ve Filtreleme**: Barkod, ürün adı veya depo adına göre hızlı anlık arama motoru.
+- **🌓 Dinamik Arayüz / Tema**: Cihaz tercihine göre otomatik karanlık (Dark Mode) ve aydınlık (Light Mode) tema desteği (Indigo renk paletiyle premium estetik).
+- **📶 Tünel (Tunnel) Desteği**: Güvenlik duvarı veya Wi-Fi kısıtlamalarına takılmadan `ngrok` üzerinden telefonda kolayca test edilebilir.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🛠️ Kullanılan Teknolojiler & Kütüphaneler
 
-In the output, you'll find options to open the app in a
+- **Çatı (Framework)**: Expo SDK 54 & React Native (TypeScript)
+- **Navigasyon**: Expo Router (Dosya tabanlı sekme navigasyonu)
+- **Veritabanı**: `expo-sqlite` (Yerel veritabanı motoru)
+- **Kamera**: `expo-camera` (Gelişmiş barkod tarayıcı desteği)
+- **Animasyonlar**: `react-native-reanimated` (Akıcı arayüz geçişleri)
+- **Arayüz Tasarımı**: HSL renk sistemiyle özelleştirilmiş, gölge efektleri ve yuvarlatılmış köşelere sahip modern kart tasarımları.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🚀 Kurulum ve Çalıştırma
 
-## Get a fresh project
+Projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları takip edin:
 
-When you're ready, run:
+### 1. Gereksinimler
+- Bilgisayarınızda **Node.js** (LTS sürümü önerilir) kurulu olmalıdır.
+- Mobil cihazınızda **Expo Go** (App Store veya Google Play Store'dan ücretsiz indirilebilir) uygulaması kurulu olmalıdır.
 
+### 2. Bağımlılıkları Yükleyin
+Proje klasörüne gidin ve gerekli kütüphaneleri yükleyin:
 ```bash
-npm run reset-project
+npm install --legacy-peer-deps
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 3. Geliştirme Sunucusunu Başlatın
+Telefonunuzda test etmek için projeyi **Tünel (Tunnel) modunda** başlatmanız önerilir:
+```bash
+npx expo start --tunnel
+```
 
-### Other setup steps
+### 4. Telefonunuzda Açın
+- **Android**: Expo Go uygulamasını açın ve bilgisayar ekranındaki QR kodu taratın.
+- **iOS**: Telefonunuzun varsayılan Kamera uygulamasını açın, QR kodu taratın ve sarı renkte beliren **"Expo Go ile Aç"** seçeneğine dokunun.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+---
 
-## Learn more
+## 📂 Dosya Yapısı
 
-To learn more about developing your project with Expo, look at the following resources:
+```text
+demoBarkod/
+├── src/
+│   ├── app/
+│   │   ├── _layout.tsx      # Uygulama genel düzeni, DB başlatma ve Tab navigasyonu
+│   │   ├── index.tsx         # Kamera ile barkod tarama ana ekranı
+│   │   ├── add-product.tsx   # Yeni ürün ekleme formu
+│   │   └── products.tsx      # Kayıtlı ürünler listesi ve arama motoru
+│   ├── components/
+│   │   ├── product-card.tsx         # Stok kartı bileşeni
+│   │   ├── product-detail-modal.tsx # Ürün detayı ve hızlı satış arayüzü
+│   │   ├── edit-product-modal.tsx   # Ürün düzenleme formu
+│   │   ├── scan-result-overlay.tsx  # Canlı tarama sonucu alt kartı
+│   │   └── scanner-overlay.tsx      # Kamera üstü hedef çerçeve animasyonu
+│   ├── services/
+│   │   └── database.ts      # SQLite CRUD (Insert, Select, Update, Delete) sorguları
+│   └── constants/
+│       └── theme.ts         # Renk paletleri ve global tema değişkenleri
+├── app.json                 # Expo proje ayarları (kamera izinleri vb.)
+└── package.json             # Proje bağımlılıkları ve scriptleri
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## 📝 Veritabanı Tablo Şeması
 
-Join our community of developers creating universal apps.
+```sql
+CREATE TABLE products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  barcode TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  purchasePrice REAL NOT NULL DEFAULT 0,
+  stockQuantity INTEGER NOT NULL DEFAULT 0,
+  warehouse TEXT NOT NULL DEFAULT '',
+  createdAt TEXT NOT NULL,
+  updatedAt TEXT NOT NULL
+);
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## 📄 Lisans
+Bu proje eğitim ve demo amacıyla geliştirilmiş olup kişisel kullanım için tamamen ücretsizdir.
